@@ -30,13 +30,11 @@
 			<div class="card-body">
 				
 				<ul class="list-menu">
-				<li><a href="#">Peuples</a></li>
-				<li><a href="#">Visionneurs</a></li>
-				<li><a href="#">Cinema</a></li>
-				<li><a href="#">Habits</a></li>
-				<li><a href="#">Items maison</a></li>
-				<li><a href="#">Animaaux</a></li>
-				<li><a href="#">Peuples</a></li>
+				<li><a href="{% url 'store' %}">Tous les produits</a></li>
+				{% for category in links %}	
+				<li><a href="{{ category.get_url }}">{{ category.category_name }}</a></li>
+				{% endfor %}
+
 				</ul>
 
 			</div> <!-- card-body.// -->
@@ -123,7 +121,7 @@
 
 <header class="border-bottom mb-4 pb-3">
 		<div class="form-inline">
-			<span class="mr-md-auto">32 Items found </span>
+		<span class="mr-md-auto"><b>{{ product_count }}</b> items trouvés </span>
 			
 		</div>
 </header><!-- sect-heading -->
@@ -134,17 +132,16 @@
 	<div class="col-md-4">
 		<figure class="card card-product-grid">
 			<div class="img-wrap"> 
-                <img src="{% static 'images/items/1.jpg' %}">
+								<img src="{{ product.images.url }}">
 			</div> <!-- img-wrap.// -->
 			<figcaption class="info-wrap">
 				<div class="fix-height">
-					<a href="./product-detail.html" class="title">Great item name goes here</a>
+									<a href="./product-detail.html" class="title">{{ product.product_name }}</a>
 					<div class="price-wrap mt-2">
-						<span class="price">$1280</span>
-						<del class="price-old">$1980</del>
+										<span class="price">${{ product.price }}</span>
 					</div> <!-- price-wrap.// -->
 				</div>
-				<a href="#" class="btn btn-block btn-success">Added to cart </a>
+				<a href="#" class="btn btn-block btn-primary">Ajouter à la carte</a>
 			</figcaption>
 		</figure>
 	</div> <!-- col.// -->
